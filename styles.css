@@ -204,3 +204,11 @@ details p{margin:10px 0 0;color:var(--mut)}
 @media (min-width:960px){
  .mbar-wa{display:none}
 }
+
+/* --- opiniones: título fuera de la cuadrícula --- */
+.quotes>.q-h{grid-column:1/-1}
+blockquote{display:flex;flex-direction:column;height:100%}
+blockquote cite{margin-top:auto;padding-top:10px}
+@media (min-width:960px){
+  .trust{grid-template-columns:1fr;gap:36px;align-items:start}
+}
