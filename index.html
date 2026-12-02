@@ -32,6 +32,18 @@
   gtag('config', 'AW-18597096565');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18597096565"></script>
+<!-- Microsoft Clarity · grabaciones y mapas de calor (proyecto zmxciv1m91).
+     Consent Mode: en la UE no pone cookies hasta que el visitante acepta el aviso.
+     El aviso llama a clarity('consentv2') al aceptar o rechazar. -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zmxciv1m91");
+  (function () {
+    var granted = false;
+    try { granted = localStorage.getItem("loang-cookies") === "accepted"; } catch (e) {}
+    var c = granted ? "granted" : "denied";
+    window.clarity("consentv2", { ad_Storage: c, analytics_Storage: c });
+  })();
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"#org","name":"Grupo Loang","legalName":"Loang Ediciones S.L.","url":"https://grupoloang.es/","logo":"img/logo-grupo-loang.png","telephone":"+34639792807","address":{"@type":"PostalAddress","streetAddress":"C/ Andrés Torrejón, 13, Local C","postalCode":"28931","addressLocality":"Móstoles","addressRegion":"Madrid","addressCountry":"ES"}},
@@ -304,7 +316,7 @@
 <div id="cookie-banner" class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title" aria-describedby="cookie-desc" hidden>
   <div class="cookie-in">
     <p id="cookie-title" class="cookie-title">Cookies</p>
-    <p id="cookie-desc" class="cookie-desc">Usamos cookies para medir el rendimiento de nuestros anuncios. <a href="https://grupoloang.es/politica-de-cookies">Política de cookies</a>.</p>
+    <p id="cookie-desc" class="cookie-desc">Usamos cookies para medir el rendimiento de nuestros anuncios y cómo se usa esta página. <a href="https://grupoloang.es/politica-de-cookies">Política de cookies</a>.</p>
     <div class="cookie-actions">
       <button type="button" class="btn cookie-no" data-cookies="reject">Rechazar</button>
       <button type="button" class="btn btn-n cookie-ok" data-cookies="accept">Aceptar</button>
@@ -319,9 +331,13 @@
   function read() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function apply(v) {
-    if (typeof gtag !== 'function') return;
     var c = v === 'accepted' ? 'granted' : 'denied';
-    gtag('consent', 'update', { ad_storage: c, analytics_storage: c, ad_user_data: c, ad_personalization: c });
+    if (typeof gtag === 'function') {
+      gtag('consent', 'update', { ad_storage: c, analytics_storage: c, ad_user_data: c, ad_personalization: c });
+    }
+    if (typeof window.clarity === 'function') {
+      window.clarity('consentv2', { ad_Storage: c, analytics_Storage: c });
+    }
   }
   function hide() { banner.hidden = true; document.body.classList.remove('has-cookie-banner'); }
   function show() { banner.hidden = false; document.body.classList.add('has-cookie-banner'); }
