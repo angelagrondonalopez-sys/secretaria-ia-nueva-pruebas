@@ -1,5 +1,6 @@
-/* Secretaria IA · nueva landing (STAGING). Sin etiqueta de Google Ads ni envío real:
- * al publicar, poner STAGING=false, añadir gtag (AW-18597096565 + Consent Mode) y la clave de Web3Forms. */
+/* Secretaria IA · landing de producción (secretariaiapremium.com).
+ * Conversiones existentes de Google Ads (formulario y clic en teléfono) vía gtag + Consent Mode.
+ * El clic en WhatsApp envía un evento gtag, no una acción de conversión nueva. */
 (function(){'use strict';
 var STAGING=false, WEB3FORMS_KEY='5dedf6c3-c29d-44ff-9613-41d0ce4189f7', ADS_ID='AW-18597096565', CONV_FORM='rk7NCKqV7L8dEPXY5KNF', CONV_TEL='H6OmCK2V7L8dEPXY5KNF';
 function conv(l){if(typeof gtag==='function')gtag('event','conversion',{send_to:ADS_ID+'/'+l});}
@@ -13,7 +14,11 @@ var g=document.getElementById('f-gclid');if(g)g.value=q.get('gclid')||q.get('gbr
 var u=[];['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(k){if(q.get(k))u.push(k+'='+q.get(k));});
 var ut=document.getElementById('f-utm');if(ut)ut.value=u.join('&');
 /* Clic en teléfono = conversión secundaria */
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a)conv(CONV_TEL);});
+document.addEventListener('click',function(e){
+ var t=e.target.closest&&e.target.closest('a[href^="tel:"]');if(t)conv(CONV_TEL);
+ var w=e.target.closest&&e.target.closest('a[href*="wa.me"]');
+ if(w&&typeof gtag==='function')gtag('event','whatsapp',{event_category:'contacto',event_label:'Escríbenos por WhatsApp'});
+});
 document.querySelectorAll('[data-plan]').forEach(function(b){b.addEventListener('click',function(){var f=document.getElementById('f-plan');if(f)f.value=b.getAttribute('data-plan')||'';});});
 /* Ir al formulario con foco */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-go-form]');if(!a)return;e.preventDefault();
@@ -35,7 +40,7 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
  if(f._honey.checked)return;
  function done(){f.hidden=true;ok.hidden=false;conv(CONV_FORM);}
  if(STAGING||!WEB3FORMS_KEY){done();return;}
- var d=new FormData(f);d.append('access_key',WEB3FORMS_KEY);d.append('from_name','[PRUEBAS] Landing nueva Secretaria IA');d.append('subject','[PRUEBAS] Prueba gratis Secretaria IA · nueva landing (variante '+v+')');
+ var d=new FormData(f);d.append('access_key',WEB3FORMS_KEY);d.append('from_name','Landing Secretaria IA');d.append('subject','Nueva solicitud - Prueba gratis Secretaria IA (variante '+v+')');
  fetch('https://api.web3forms.com/submit',{method:'POST',body:d}).then(function(r){return r.json();}).then(function(j){if(j.success)done();else throw 0;})
  .catch(function(){err.innerHTML='No hemos podido enviar tus datos. Llámanos al <a href="tel:+34639792807">639 792 807</a>.';err.hidden=false;});});
 })();
