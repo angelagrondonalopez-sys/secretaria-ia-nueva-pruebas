@@ -28,13 +28,13 @@ var n=document.getElementById('c-n'),p=document.getElementById('c-p'),val=docume
 function calc(){var a=parseFloat(n.value),b=parseFloat(p.value),c=parseFloat(val.value);
  if(!(a>=0&&b>=0&&c>=0)||n.value===''||p.value===''||val.value===''){out.innerHTML='<span>Rellena los tres datos para ver tu estimación.</span>';return;}
  b=Math.min(b,10);var r=Math.round(a*(b/10)*c);
- out.innerHTML='<span>Con tus datos, podrías estar dejando de ingresar unos</span><b>'+r.toLocaleString('es-ES')+' € al mes</b><span>Cristina: minutos ilimitados por 99 €/mes + IVA.</span>';}
+ out.innerHTML='<span>Con tus datos, podrías estar dejando de ingresar unos</span><b>'+r.toLocaleString('es-ES')+' € al mes</b><span>Cristina: planes desde 59 €/mes + IVA.</span>';}
 [n,p,val].forEach(function(i){i.addEventListener('input',calc);});
 /* Formulario */
 var f=document.getElementById('leadform'),err=document.getElementById('ferr'),ok=document.getElementById('fok');
 f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
  var tel=(f.telefono.value||'').replace(/\D/g,'');
- if(!f.nombre.value.trim()||!f.negocio.value.trim()){err.textContent='Escribe tu nombre y tu negocio.';err.hidden=false;return;}
+ if(!f.nombre.value.trim()){err.textContent='Escribe tu nombre.';err.hidden=false;return;}
  if(tel.length<9||tel.length>15){err.textContent='Revisa el teléfono: necesitamos 9 cifras.';err.hidden=false;f.telefono.focus();return;}
  if(!f.privacidad.checked){err.textContent='Marca la casilla de privacidad para poder llamarte.';err.hidden=false;return;}
  if(f._honey.checked)return;
