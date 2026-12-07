@@ -329,3 +329,41 @@ body.has-cookie-banner{padding-bottom:120px}
   font-size:1.02rem;
   line-height:1.4;
 }
+
+/* Botón «Quiero que me llaméis» (copia de prueba) */
+.mbar-cb{white-space:normal;line-height:1.15;text-align:center;padding:8px 10px;font-size:.88rem;min-height:48px}
+.mbar a.mbar-call{flex:1 1 0;min-width:0;padding:8px 8px;line-height:1.15;text-align:center;white-space:normal}
+.mbar .mbar-cb{flex:1 1 0;min-width:0}
+.cb-desk,.cb-hero{display:none}
+@media (min-width:960px){
+ .cb-desk{display:inline-flex;margin-right:10px}
+ .cb-hero{display:inline-flex;width:100%;margin-top:10px;background:transparent;color:#fff;border:2px solid var(--t);padding:14px 22px}
+ .cb-hero:hover{background:rgba(20,196,184,.15)}
+ .top-in .btn-n.cb-desk{background:var(--navy);color:#fff}
+}
+.cbm{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center}
+.cbm[hidden]{display:none}
+.cbm-bg{position:absolute;inset:0;background:rgba(7,26,51,.62)}
+.cbm-box{position:relative;background:#fff;color:var(--ink);width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(7,26,51,.35)}
+.cbm-box h3{margin:0 0 6px;font-size:1.35rem;color:var(--navy)}
+.cbm-box>div>p,.cbm-box .fok p{margin:0 0 14px;color:#4a5b70}
+.cbm-x{position:absolute;right:10px;top:6px;width:44px;height:44px;border:0;background:transparent;font-size:2rem;line-height:1;color:var(--navy);cursor:pointer}
+.cbm-box label{display:block;font-weight:700;margin-bottom:12px}
+.cbm-box input[type=text],.cbm-box input[name=nombre],.cbm-box input[type=tel]{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:14px;border:1px solid var(--line);border-radius:14px;font:inherit}
+.cbm-box .consent{font-weight:400;display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+.cbm-box .consent input{margin-top:4px;flex:0 0 auto}
+@media (min-width:960px){.cbm{align-items:center}.cbm-box{border-radius:22px;padding-bottom:22px}}
+body.cbm-open{overflow:hidden}
+.mbar a.mbar-call{flex:1.2 1 0;white-space:nowrap;font-size:.82rem;padding:8px 4px;gap:5px}
+.mbar .mbar-cb{flex:1 1 0;font-size:.84rem}
+
+/* Cabecera escritorio: una sola línea con el botón nuevo */
+.nav a,.brand-prod,.top-in .btn-sm{white-space:nowrap}
+@media (min-width:960px) and (max-width:1499px){
+ .brand-prod{display:none}
+ .nav a{margin:0 7px;font-size:.88rem}
+ .cb-desk{margin-right:2px}
+ .top-in .btn-sm{padding:12px 16px;font-size:.92rem}
+}
+.cb-desk,.cb-hero,.mbar-cb,.cbm-box button{font-family:inherit}
+.top-in .cb-desk{line-height:1.55}

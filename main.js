@@ -43,4 +43,31 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
  var d=new FormData(f);d.append('access_key',WEB3FORMS_KEY);d.append('from_name','Landing Secretaria IA');d.append('subject','Nueva solicitud - Prueba gratis Secretaria IA (variante '+v+')');
  fetch('https://api.web3forms.com/submit',{method:'POST',body:d}).then(function(r){return r.json();}).then(function(j){if(j.success)done();else throw 0;})
  .catch(function(){err.innerHTML='No hemos podido enviar tus datos. Llámanos al <a href="tel:+34639792807">639 792 807</a>.';err.hidden=false;});});
+
+/* Popup «Quiero que me llaméis»: mismo Web3Forms y misma conversión de formulario; el asunto marca la solicitud de llamada */
+(function(){
+var m=document.getElementById('cbm');if(!m)return;
+var cf=document.getElementById('cbform'),cerr=document.getElementById('cb-err'),cok=document.getElementById('cb-ok'),cform=document.getElementById('cbm-form'),last=null;
+var a=document.getElementById('cb-gclid');if(a)a.value=g?g.value:'';
+var b=document.getElementById('cb-utm');if(b)b.value=ut?ut.value:'';
+var c=document.getElementById('cb-var');if(c)c.value=v;
+function open(){last=document.activeElement;m.hidden=false;document.body.classList.add('cbm-open');setTimeout(function(){var i=cf.querySelector('input[name=nombre]');if(i)i.focus({preventScroll:true});},60);}
+function close(){m.hidden=true;document.body.classList.remove('cbm-open');if(last&&last.focus)last.focus();}
+document.addEventListener('click',function(e){
+ if(e.target.closest&&e.target.closest('[data-callback]')){e.preventDefault();open();return;}
+ if(!m.hidden&&e.target.closest&&e.target.closest('[data-cb-close]'))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close();});
+cf.addEventListener('input',function(){cerr.hidden=true;});
+cf.addEventListener('submit',function(e){e.preventDefault();cerr.hidden=true;
+ var tel=(cf.telefono.value||'').replace(/\D/g,'');
+ if(!cf.nombre.value.trim()){cerr.textContent='Escribe tu nombre.';cerr.hidden=false;return;}
+ if(tel.length<9||tel.length>15){cerr.textContent='Revisa el teléfono: necesitamos 9 cifras.';cerr.hidden=false;cf.telefono.focus();return;}
+ if(!cf.privacidad.checked){cerr.textContent='Marca la casilla de privacidad para poder llamarte.';cerr.hidden=false;return;}
+ if(cf._honey.checked)return;
+ function done(){cform.hidden=true;cok.hidden=false;conv(CONV_FORM);}
+ if(STAGING||!WEB3FORMS_KEY){done();return;}
+ var d=new FormData(cf);d.append('access_key',WEB3FORMS_KEY);d.append('from_name','Landing Secretaria IA');d.append('subject','SOLICITUD DE LLAMADA - Quiero que me llaméis - Secretaria IA (variante '+v+')');
+ fetch('https://api.web3forms.com/submit',{method:'POST',body:d}).then(function(r){return r.json();}).then(function(j){if(j.success)done();else throw 0;})
+ .catch(function(){cerr.innerHTML='No hemos podido enviar tus datos. Llámanos al <a href="tel:+34639792807">639 792 807</a>.';cerr.hidden=false;});});
+})();
 })();

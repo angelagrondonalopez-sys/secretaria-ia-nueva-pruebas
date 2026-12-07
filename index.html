@@ -70,6 +70,7 @@
     <nav class="nav" aria-label="Secciones">
       <a href="#demo">Demostración</a><a href="#que-hace">Qué hace</a><a href="#equipo">Equipo</a><a href="#como">Cómo funciona</a><a href="#precio">Precio</a><a href="#faq">Preguntas</a>
     </nav>
+    <button type="button" class="btn btn-n btn-sm cb-desk" data-callback>Quiero que me llaméis</button>
     <a class="btn btn-t btn-sm" href="#prueba" data-go-form>Prueba gratis</a>
   </div>
 </header>
@@ -91,6 +92,7 @@
           <li>1 semana de prueba gratis</li><li>Sin cuota de alta</li><li>Sin permanencia</li>
         </ul>
         <a class="btn btn-t btn-xl" href="#prueba" data-go-form>Quiero que un asesor me informe</a>
+        <button type="button" class="btn cb-hero" data-callback>Quiero que me llaméis</button>
         <p class="micro">Sin tarjeta. Te la configuramos nosotros.</p>
       </div>
     </div>
@@ -344,7 +346,30 @@
 <div class="mbar" aria-label="Acciones rápidas">
   <a class="mbar-wa" href="https://wa.me/34639792807?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20Secretaria%20IA%20Cristina" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
   <a class="mbar-call" href="tel:+34639792807">Llamar 639 792 807</a>
-  <a class="btn btn-t" href="#prueba" data-go-form>Prueba gratis</a>
+  <button type="button" class="btn btn-t mbar-cb" data-callback>Quiero que me llaméis</button>
+</div>
+
+<!-- Popup «Quiero que me llaméis»: mismo flujo Web3Forms que el formulario principal, asunto de llamada -->
+<div class="cbm" id="cbm" hidden>
+  <div class="cbm-bg" data-cb-close></div>
+  <div class="cbm-box" role="dialog" aria-modal="true" aria-labelledby="cbm-t">
+    <button type="button" class="cbm-x" data-cb-close aria-label="Cerrar">&times;</button>
+    <div id="cbm-form">
+      <h3 id="cbm-t">¿Te llamamos?</h3>
+      <p>Déjanos tu nombre y tu teléfono y te llama un asesor, sin compromiso.</p>
+      <form id="cbform" novalidate>
+        <label>Tu nombre<input name="nombre" autocomplete="name" required placeholder="Nombre"></label>
+        <label>Teléfono<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="600 000 000"></label>
+        <input type="hidden" name="gclid" id="cb-gclid"><input type="hidden" name="utm" id="cb-utm"><input type="hidden" name="variante" id="cb-var"><input type="hidden" name="plan" value=""><input type="hidden" name="tipo" value="callback">
+        <input type="checkbox" name="_honey" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="No rellenar">
+        <label class="consent"><input type="checkbox" name="privacidad" required> <span>He leído la <a href="https://grupoloang.es/politica-de-privacidad/" target="_blank" rel="noopener">política de privacidad</a> y acepto que Grupo Loang me llame.</span></label>
+        <button class="btn btn-t btn-xl" type="submit">Quiero que me llaméis</button>
+        <p class="ferr" id="cb-err" role="alert" hidden></p>
+        <p class="micro legal">Responsable: Loang Ediciones S.L. Finalidad: gestionar tu solicitud de llamada. No cedemos tus datos.</p>
+      </form>
+    </div>
+    <div class="fok" id="cb-ok" hidden><h3>¡Recibido!</h3><p>Te llamamos en horario comercial. Si prefieres hablar ya, llámanos al <a href="tel:+34639792807">639 792 807</a>.</p><button type="button" class="btn btn-t" data-cb-close>Cerrar</button></div>
+  </div>
 </div>
 
 <!-- Aviso de cookies: compacto, no tapa el formulario; se cierra con Aceptar o Rechazar y queda guardado. -->
