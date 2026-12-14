@@ -30,6 +30,10 @@
   gtag('set', 'url_passthrough', true);
   gtag('js', new Date());
   gtag('config', 'AW-18597096565');
+  /* Google Analytics 4 · Secretaria IA Premium (solo medición; NO se importa a Google Ads).
+     ID de medición del flujo web «secretariaiapremium.com». Si empieza por G-PENDIENTE, GA4 no se carga. */
+  window.GA4_ID = 'G-C8816VR67R';
+  if (/^G-(?!PENDIENTE)[A-Z0-9]{6,}$/.test(window.GA4_ID)) gtag('config', window.GA4_ID);
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18597096565"></script>
 <!-- Microsoft Clarity · grabaciones y mapas de calor (proyecto zmxciv1m91).

@@ -4,6 +4,13 @@
 (function(){'use strict';
 var STAGING=false, WEB3FORMS_KEY='5dedf6c3-c29d-44ff-9613-41d0ce4189f7', ADS_ID='AW-18597096565', CONV_FORM='rk7NCKqV7L8dEPXY5KNF', CONV_TEL='H6OmCK2V7L8dEPXY5KNF';
 function conv(l){if(typeof gtag==='function')gtag('event','conversion',{send_to:ADS_ID+'/'+l});}
+/* Eventos GA4 (click_whatsapp, click_telefono, formulario_enviado). Se envían SOLO al flujo de GA4 (send_to),
+   nunca a Google Ads, para no duplicar las conversiones de Ads. No incluyen datos personales. */
+function ga4(name,params){var id=window.GA4_ID;if(typeof gtag!=='function'||!id||!/^G-(?!PENDIENTE)[A-Z0-9]{6,}$/.test(id))return;
+ var o={send_to:id};for(var k in (params||{}))o[k]=params[k];gtag('event',name,o);}
+function ubic(a){if(!a)return '';if(a.closest('.wa-float'))return 'flotante';if(a.closest('.mbar'))return 'barra_movil';
+ if(a.closest('header'))return 'cabecera';if(a.closest('#cbm'))return 'popup_llamada';if(a.closest('#fok,#cb-ok'))return 'gracias';
+ if(a.closest('footer'))return 'pie';if(a.closest('form'))return 'formulario';return 'pagina';}
 var q=new URLSearchParams(location.search);
 /* Variante A/B: ?v=b muestra el titular B */
 var v=q.get('v')==='b'?'b':'a';
@@ -15,9 +22,10 @@ var u=[];['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].for
 var ut=document.getElementById('f-utm');if(ut)ut.value=u.join('&');
 /* Clic en teléfono = conversión secundaria */
 document.addEventListener('click',function(e){
- var t=e.target.closest&&e.target.closest('a[href^="tel:"]');if(t)conv(CONV_TEL);
+ var t=e.target.closest&&e.target.closest('a[href^="tel:"]');if(t){conv(CONV_TEL);ga4('click_telefono',{link_url:t.getAttribute('href'),ubicacion:ubic(t)});}
  var w=e.target.closest&&e.target.closest('a[href*="wa.me"]');
- if(w&&typeof gtag==='function')gtag('event','whatsapp',{event_category:'contacto',event_label:'Escríbenos por WhatsApp'});
+ if(w){if(typeof gtag==='function')gtag('event','whatsapp',{send_to:ADS_ID,event_category:'contacto',event_label:'Escríbenos por WhatsApp'});
+  ga4('click_whatsapp',{ubicacion:ubic(w)});}
 });
 document.querySelectorAll('[data-plan]').forEach(function(b){b.addEventListener('click',function(){var f=document.getElementById('f-plan');if(f)f.value=b.getAttribute('data-plan')||'';});});
 /* Ir al formulario con foco */
@@ -32,17 +40,20 @@ function calc(){var a=parseFloat(n.value),b=parseFloat(p.value),c=parseFloat(val
 [n,p,val].forEach(function(i){i.addEventListener('input',calc);});
 /* Formulario */
 var f=document.getElementById('leadform'),err=document.getElementById('ferr'),ok=document.getElementById('fok');
+var enviando=false,enviado=false,btn=f.querySelector('[type="submit"]');
 f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
+ if(enviando||enviado)return;
  var tel=(f.telefono.value||'').replace(/\D/g,'');
  if(!f.nombre.value.trim()){err.textContent='Escribe tu nombre.';err.hidden=false;return;}
  if(tel.length<9||tel.length>15){err.textContent='Revisa el teléfono: necesitamos 9 cifras.';err.hidden=false;f.telefono.focus();return;}
  if(!f.privacidad.checked){err.textContent='Marca la casilla de privacidad para poder llamarte.';err.hidden=false;return;}
  if(f._honey.checked)return;
- function done(){f.hidden=true;ok.hidden=false;conv(CONV_FORM);}
+ function done(){if(enviado)return;enviado=true;enviando=false;f.hidden=true;ok.hidden=false;conv(CONV_FORM);ga4('formulario_enviado',{formulario:'principal',variante:v});}
  if(STAGING||!WEB3FORMS_KEY){done();return;}
+ enviando=true;if(btn)btn.disabled=true;
  var d=new FormData(f);d.append('access_key',WEB3FORMS_KEY);d.append('from_name','Landing Secretaria IA');d.append('subject','Nueva solicitud - Prueba gratis Secretaria IA (variante '+v+')');
  fetch('https://api.web3forms.com/submit',{method:'POST',body:d}).then(function(r){return r.json();}).then(function(j){if(j.success)done();else throw 0;})
- .catch(function(){err.innerHTML='No hemos podido enviar tus datos. Llámanos al <a href="tel:+34639792807">639 792 807</a>.';err.hidden=false;});});
+ .catch(function(){enviando=false;if(btn)btn.disabled=false;err.innerHTML='No hemos podido enviar tus datos. Llámanos al <a href="tel:+34639792807">639 792 807</a>.';err.hidden=false;});});
 
 /* Popup «Quiero que me llaméis»: mismo Web3Forms y misma conversión de formulario; el asunto marca la solicitud de llamada */
 (function(){
@@ -58,16 +69,19 @@ document.addEventListener('click',function(e){
  if(!m.hidden&&e.target.closest&&e.target.closest('[data-cb-close]'))close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close();});
 cf.addEventListener('input',function(){cerr.hidden=true;});
+var cenviando=false,cenviado=false,cbtn=cf.querySelector('[type="submit"]');
 cf.addEventListener('submit',function(e){e.preventDefault();cerr.hidden=true;
+ if(cenviando||cenviado)return;
  var tel=(cf.telefono.value||'').replace(/\D/g,'');
  if(!cf.nombre.value.trim()){cerr.textContent='Escribe tu nombre.';cerr.hidden=false;return;}
  if(tel.length<9||tel.length>15){cerr.textContent='Revisa el teléfono: necesitamos 9 cifras.';cerr.hidden=false;cf.telefono.focus();return;}
  if(!cf.privacidad.checked){cerr.textContent='Marca la casilla de privacidad para poder llamarte.';cerr.hidden=false;return;}
  if(cf._honey.checked)return;
- function done(){cform.hidden=true;cok.hidden=false;conv(CONV_FORM);}
+ function done(){if(cenviado)return;cenviado=true;cenviando=false;cform.hidden=true;cok.hidden=false;conv(CONV_FORM);ga4('formulario_enviado',{formulario:'popup_llamada',variante:v});}
  if(STAGING||!WEB3FORMS_KEY){done();return;}
+ cenviando=true;if(cbtn)cbtn.disabled=true;
  var d=new FormData(cf);d.append('access_key',WEB3FORMS_KEY);d.append('from_name','Landing Secretaria IA');d.append('subject','SOLICITUD DE LLAMADA - Quiero que me llaméis - Secretaria IA (variante '+v+')');
  fetch('https://api.web3forms.com/submit',{method:'POST',body:d}).then(function(r){return r.json();}).then(function(j){if(j.success)done();else throw 0;})
- .catch(function(){cerr.innerHTML='No hemos podido enviar tus datos. Llámanos al <a href="tel:+34639792807">639 792 807</a>.';cerr.hidden=false;});});
+ .catch(function(){cenviando=false;if(cbtn)cbtn.disabled=false;cerr.innerHTML='No hemos podido enviar tus datos. Llámanos al <a href="tel:+34639792807">639 792 807</a>.';cerr.hidden=false;});});
 })();
 })();
